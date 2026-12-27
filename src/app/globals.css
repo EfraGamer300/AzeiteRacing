@@ -65,6 +65,32 @@
   background: var(--accent);
   color: #09090b;
 }
+.landing input,
+.landing select,
+.landing textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--fg);
+  box-shadow: none;
+}
+.landing input:hover,
+.landing select:hover,
+.landing textarea:hover {
+  border-color: var(--border-strong);
+}
+.landing input:focus,
+.landing select:focus,
+.landing textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--surface);
+}
+.landing input::placeholder,
+.landing textarea::placeholder {
+  color: var(--fg-subtle);
+}
 
 :root {
   color-scheme: dark;

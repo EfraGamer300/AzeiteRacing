@@ -47,12 +47,17 @@ const NAV_GROUPS: { label: string; items: [string, string, string][] }[] = [
   },
 ];
 
-export default function Shell({ children }: { children: ReactNode }) {
+export default function Shell({ children, user }: { children: ReactNode; user: { name: string; email: string } }) {
   const path = usePathname();
   const [data, setData] = useState<GameData | null>(null);
   const [error, setError] = useState("");
   const [toast, setToast] = useState<{ msg: string; error: boolean } | null>(null);
   const [open, setOpen] = useState(false);
+
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
+    window.location.href = "/";
+  };
 
   const refresh = useCallback(async () => {
     try {
@@ -146,10 +151,22 @@ export default function Shell({ children }: { children: ReactNode }) {
           ))}
         </nav>
 
-        <div className="hidden px-4 pb-5 lg:block">
+        <div className="space-y-2 px-4 pb-5">
           <div className="rounded-xl border border-line/70 bg-panel/60 px-3 py-2.5">
             <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">Temporada ativa</div>
             <div className="mt-0.5 truncate text-sm font-bold text-gray-200">{season ? `${season.name} ${season.year}` : "—"}</div>
+          </div>
+          <div className="rounded-xl border border-line/70 bg-panel/60 px-3 py-2.5">
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">Conta</div>
+            <div className="mt-0.5 truncate text-sm font-bold text-gray-200">{user.name}</div>
+            <div className="truncate text-[11px] text-gray-500">{user.email}</div>
+            <button
+              type="button"
+              onClick={logout}
+              className="mt-2 w-full rounded-lg border border-line bg-panel2/80 px-2 py-1 text-xs font-bold text-gray-300 transition hover:border-yellow-400/60 hover:text-yellow-200"
+            >
+              Sair
+            </button>
           </div>
         </div>
       </aside>

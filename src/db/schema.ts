@@ -70,3 +70,20 @@ export const settings = pgTable("settings", {
   id: integer("id").primaryKey(),
   data: jsonb("data").$type<SimSettings>().notNull(),
 });
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role").$type<"user" | "admin">().notNull().default("user"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const userSessions = pgTable("user_sessions", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});

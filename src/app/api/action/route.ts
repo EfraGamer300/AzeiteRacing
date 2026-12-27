@@ -3,6 +3,7 @@ import { circuits, drivers, rounds, seasons, sessions, settings, teams } from "@
 import { createSeason, seedCircuits, seedUniverse } from "@/lib/seed";
 import { REAL_CIRCUITS } from "@/data/circuits";
 import { DEFAULT_SETTINGS, type ResultRow } from "@/engine/types";
+import { getCurrentUser } from "@/lib/auth";
 import { and, asc, eq, inArray, ne } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
@@ -207,6 +208,8 @@ async function handle(b: Body) {
 
 export async function POST(req: Request) {
   try {
+    const user = await getCurrentUser();
+    if (!user) return Response.json({ error: "Faça login para continuar." }, { status: 401 });
     await handle(await req.json());
     return Response.json({ ok: true });
   } catch (e) {

@@ -67,6 +67,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [me, setMe] = useState<{ id: number; name: string; email: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/data", { cache: "no-store" })
@@ -78,6 +79,19 @@ export default function Home() {
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
   }, []);
+
+  useEffect(() => {
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { user: null }))
+      .then((j) => setMe(j.user ?? null))
+      .catch(() => setMe(null));
+  }, []);
+
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
+    setMe(null);
+    setMenuOpen(false);
+  };
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -141,6 +155,35 @@ export default function Home() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {me ? (
+              <>
+                <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)] xl:inline">
+                  Olá, {me.name.split(" ")[0]}
+                </span>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="hidden h-9 items-center border border-[var(--border)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)] sm:inline-flex"
+                >
+                  Sair
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden h-9 items-center border border-[var(--border)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] sm:inline-flex"
+                >
+                  Entrar
+                </Link>
+                <Link
+                  href="/register"
+                  className="hidden h-9 items-center border border-[var(--accent)] bg-[var(--accent)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:inline-flex"
+                >
+                  Criar conta
+                </Link>
+              </>
+            )}
             <button
               type="button"
               onClick={toggleTheme}
@@ -178,6 +221,43 @@ export default function Home() {
                   {label}
                 </Link>
               ))}
+              <div className="mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-3">
+                {me ? (
+                  <>
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="inline-flex h-10 items-center justify-center border border-[var(--accent)] bg-[var(--accent)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-fg)]"
+                    >
+                      Meu painel
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void logout()}
+                      className="inline-flex h-10 items-center justify-center border border-[var(--border)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg-muted)]"
+                    >
+                      Sair ({me.email})
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setMenuOpen(false)}
+                      className="inline-flex h-10 items-center justify-center border border-[var(--border)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg)]"
+                    >
+                      Entrar
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setMenuOpen(false)}
+                      className="inline-flex h-10 items-center justify-center border border-[var(--accent)] bg-[var(--accent)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-fg)]"
+                    >
+                      Criar conta
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
           </nav>
         )}

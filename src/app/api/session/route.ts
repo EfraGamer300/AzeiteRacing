@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { rounds, sessions } from "@/db/schema";
 import { weekend } from "@/lib/game";
+import { getCurrentUser } from "@/lib/auth";
 import type { SessionType } from "@/engine/types";
 import { and, eq } from "drizzle-orm";
 
@@ -14,6 +15,8 @@ export async function GET(req: Request) {
 
 // Salvamento automático de sessões ao vivo e gravação de resultados.
 export async function PUT(req: Request) {
+  const user = await getCurrentUser().catch(() => null);
+  if (!user) return Response.json({ error: "Faça login para continuar." }, { status: 401 });
   const b = await req.json();
   const roundId = Number(b.roundId), type = b.type as SessionType;
   const [round] = await db.select().from(rounds).where(eq(rounds.id, roundId));
