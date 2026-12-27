@@ -72,7 +72,7 @@ export function emit(s: Narrator, key: string, a?: Subject, b?: Subject, x = "",
   const text = spec.lines[i].replaceAll("{a}", a?.name ?? "").replaceAll("{b}", b?.name ?? "").replaceAll("{ta}", a?.teamName ?? "").replaceAll("{x}", x);
   const ev: GameEvent = {
     id: s.nextEventId++, t: s.t, lap: Math.min(s.totalLaps, s.leaderLap + 1), priority: priority ?? spec.p, type: key, icon: spec.icon, title: spec.title, text,
-    drivers: [a?.name, b?.name].filter((n): n is string => !!n), team: a?.teamName ?? "", color: a?.color ?? (spec.p === 3 ? "#e10600" : "#9ca3af"),
+    drivers: [a?.name, b?.name].filter((n): n is string => !!n), team: a?.teamName ?? "", color: a?.color ?? (spec.p === 3 ? "#facc15" : "#9ca3af"),
   };
   s.events.push(ev);
   if (s.events.length > 600) {

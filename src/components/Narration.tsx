@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GameEvent } from "@/engine/types";
 
 const LEVEL = ["Informativo", "Médio", "Alto", "Crítico"];
-export const LEVEL_COLOR = ["#6b7280", "#f59e0b", "#f97316", "#e10600"];
+export const LEVEL_COLOR = ["#6b7280", "#f59e0b", "#f97316", "#facc15"];
 
 /** Faixa de transmissão: fila por prioridade; mensagens críticas/altas nunca são descartadas. */
 export default function Narration({ events, seconds, skipping }: { events: GameEvent[]; seconds: number; skipping?: boolean }) {
@@ -45,7 +45,7 @@ export default function Narration({ events, seconds, skipping }: { events: GameE
   }, [current, seconds]);
 
   if (!current) return null;
-  const edge = current.priority === 3 ? "#e10600" : current.color;
+  const edge = current.priority === 3 ? "#facc15" : current.color;
   return (
     <div className="pointer-events-none absolute inset-x-2 bottom-2 z-10 flex justify-center">
       <div key={current.id} role="status" className={`flex w-full max-w-2xl items-center gap-3 rounded-xl border border-line bg-black/90 p-3 shadow-2xl ${leaving ? "narr-out" : "narr-in"}`} style={{ borderLeft: `6px solid ${edge}` }}>

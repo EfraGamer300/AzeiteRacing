@@ -54,7 +54,7 @@ export default function RaceCanvas({ track, scene, selected, onSelect, labels }:
       // zebras nas curvas
       for (let i = 0; i < track.pts.length; i += 3) if (track.profile[i] < 0.55) {
         const p = at(i / track.pts.length, i % 2 ? 9 : -9);
-        c.fillStyle = i % 2 ? "#e10600" : "#fff"; c.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+        c.fillStyle = i % 2 ? "#facc15" : "#fff"; c.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
       }
       return c;
     };

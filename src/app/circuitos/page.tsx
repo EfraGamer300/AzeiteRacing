@@ -103,7 +103,7 @@ function Editor({ edit, setEdit }: { edit: Draft; setEdit: (d: Draft | null) => 
               setEdit({ ...edit, path: [...edit.path, [Math.round(((e.clientX - r.left) / r.width) * 2000), Math.round(((e.clientY - r.top) / r.height) * 1500)]] });
             }}>
               <polyline points={edit.path.map((p) => p.join(",")).join(" ")} fill="none" stroke="#fff" strokeWidth={14} />
-              {edit.path.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={18} fill={i ? "#9ca3af" : "#e10600"} />)}
+              {edit.path.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={18} fill={i ? "#9ca3af" : "#facc15"} />)}
             </svg>
           ) : edit.path.length >= 8 && <TrackMap path={edit.path} className="h-64 w-full rounded border border-line bg-black" />}
           <p className="text-xs text-gray-500">{edit.path.length} pontos · o ponto vermelho é a linha de largada.{drawing && " Clique para desenhar a pista em sequência."}</p>

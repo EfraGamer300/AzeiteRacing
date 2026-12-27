@@ -22,7 +22,7 @@ export default function Weekend({ mode }: { mode: "quali" | "race" }) {
   const title = mode === "race" ? "Corrida" : "Classificação e treinos";
   const round = rounds.find((r) => r.id === roundId) ?? next?.round ?? rounds.at(-1);
   const circuit = round && data.circuits.find((c) => c.id === round.circuitId);
-  if (!season || !round || !circuit) return <><Header title={title} /><Empty>Nenhuma etapa no calendário. <Link className="text-red-400 underline" href="/calendario">Montar calendário</Link></Empty></>;
+  if (!season || !round || !circuit) return <><Header title={title} /><Empty>Nenhuma etapa no calendário. <Link className="text-yellow-400 underline" href="/calendario">Montar calendário</Link></Empty></>;
 
   const all = weekend(round.sprint);
   const mine = all.filter((t) => (mode === "race" ? isRace(t) : !isRace(t)));

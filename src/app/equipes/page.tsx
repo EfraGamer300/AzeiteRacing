@@ -4,7 +4,7 @@ import { useGame } from "@/components/Shell";
 import { Avatar, Btn, Card, Empty, Field, Header, Modal, readImage } from "@/components/ui";
 import { activeSeason, flagOf, NATIONS, seasonRounds, standings, type Team } from "@/lib/game";
 
-const blank: Omit<Team, "id"> = { name: "", shortName: "", logo: "", nationality: "BR", color: "#e10600", color2: "#ffffff", perf: { power: 82, aero: 82, chassis: 82, reliability: 85 }, pitEfficiency: 82 };
+const blank: Omit<Team, "id"> = { name: "", shortName: "", logo: "", nationality: "BR", color: "#facc15", color2: "#ffffff", perf: { power: 82, aero: 82, chassis: 82, reliability: 85 }, pitEfficiency: 82 };
 const PERF = { power: "Potência do motor", aero: "Aerodinâmica", chassis: "Chassi", reliability: "Confiabilidade" } as const;
 
 export default function Teams() {
