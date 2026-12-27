@@ -2,7 +2,8 @@ import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } fr
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { eq, sql } from "drizzle-orm";
-import { Algorithm, Version, hash as argon2Hash, parseOptions, verify as argon2Verify } from "@node-rs/argon2";
+import { hash as argon2Hash, parseOptions, verify as argon2Verify } from "@node-rs/argon2";
+import type { Algorithm, Options, Version } from "@node-rs/argon2";
 import { db } from "@/db";
 import { users, userSessions } from "@/db/schema";
 
@@ -15,14 +16,23 @@ const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
  * Parâmetros do Argon2id seguindo a recomendação mínima atual da OWASP
  * (Password Storage Cheat Sheet): 19 MiB de memória, 2 iterações e paralelismo 1.
  */
-export const ARGON2_OPTIONS = {
-  algorithm: Algorithm.Argon2id,
-  version: Version.V0x13,
-  memoryCost: 19456, // KiB (19 MiB)
-  timeCost: 2,
-  parallelism: 1,
-  outputLen: 32,
-} as const;
+// A biblioteca expõe Algorithm/Version como const enums ambientes, que não podem
+// ser acessados como valor com isolatedModules; os valores são fixados abaixo.
+const ARGON2ID = 2 as Algorithm; // Algorithm.Argon2id
+const ARGON2_VERSION_0X13 = 1 as Version; // Version.V0x13
+const ARGON2_MEMORY_COST = 19456; // KiB (19 MiB)
+const ARGON2_TIME_COST = 2;
+const ARGON2_PARALLELISM = 1;
+const ARGON2_OUTPUT_LEN = 32;
+
+export const ARGON2_OPTIONS: Options = {
+  algorithm: ARGON2ID,
+  version: ARGON2_VERSION_0X13,
+  memoryCost: ARGON2_MEMORY_COST,
+  timeCost: ARGON2_TIME_COST,
+  parallelism: ARGON2_PARALLELISM,
+  outputLen: ARGON2_OUTPUT_LEN,
+};
 
 const ARGON2_PREFIX = "$argon2id$";
 
@@ -101,11 +111,11 @@ export function needsPasswordRehash(stored: string): boolean {
   try {
     const opts = parseOptions(stored);
     return (
-      opts.algorithm !== Algorithm.Argon2id ||
-      opts.memoryCost < ARGON2_OPTIONS.memoryCost ||
-      opts.timeCost < ARGON2_OPTIONS.timeCost ||
-      opts.parallelism !== ARGON2_OPTIONS.parallelism ||
-      opts.outputLen < ARGON2_OPTIONS.outputLen
+      opts.algorithm !== ARGON2ID ||
+      opts.memoryCost < ARGON2_MEMORY_COST ||
+      opts.timeCost < ARGON2_TIME_COST ||
+      opts.parallelism !== ARGON2_PARALLELISM ||
+      opts.outputLen < ARGON2_OUTPUT_LEN
     );
   } catch {
     return true;
