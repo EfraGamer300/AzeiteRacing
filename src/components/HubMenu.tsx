@@ -23,12 +23,12 @@ const UPCOMING_MODES = [
   },
 ];
 
-export default function HubMenu({ user }: { user: { name: string; email: string } }) {
+export default function HubMenu({ user }: { user: { name: string; email: string; role: "user" | "admin" } }) {
   const firstName = user.name.split(" ")[0] || user.name;
 
   return (
     <div className="landing flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
-      <MenuHeader userName={firstName} />
+      <MenuHeader userName={firstName} isAdmin={user.role === "admin"} active="menu" />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <section className="flex flex-col gap-4 border-b border-[var(--border)] pb-8 sm:flex-row sm:items-end sm:justify-between">

@@ -7,5 +7,5 @@ export const dynamic = "force-dynamic";
 export default async function SingleplayerSavesPage() {
   const user = await getCurrentUser().catch(() => null);
   if (!user) redirect("/login");
-  return <SingleplayerSaves userName={user.name} />;
+  return <SingleplayerSaves userName={user.name} isAdmin={user.role === "admin"} />;
 }

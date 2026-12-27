@@ -12,6 +12,18 @@ const scrypt = promisify(scryptCallback) as (password: string, salt: string, key
 export const SESSION_COOKIE = "ar_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
+// Contas admin de bootstrap (configuráveis via ADMIN_EMAILS, separadas por vírgula).
+const BOOTSTRAP_ADMIN_EMAILS = new Set(
+  (process.env.ADMIN_EMAILS ?? "teste@azeiteracing.com")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
+);
+
+export function isAdminEmail(email: string): boolean {
+  return BOOTSTRAP_ADMIN_EMAILS.has(email.trim().toLowerCase());
+}
+
 /**
  * Parâmetros do Argon2id seguindo a recomendação mínima atual da OWASP
  * (Password Storage Cheat Sheet): 19 MiB de memória, 2 iterações e paralelismo 1.
@@ -171,5 +183,10 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
     await db.delete(userSessions).where(eq(userSessions.tokenHash, tokenHash));
     return null;
   }
-  return { id: row.id, name: row.name, email: row.email, role: row.role };
+  let role = row.role;
+  if (role !== "admin" && isAdminEmail(row.email)) {
+    role = "admin";
+    await db.update(users).set({ role: "admin" }).where(eq(users.id, row.id)).catch(() => null);
+  }
+  return { id: row.id, name: row.name, email: row.email, role };
 }

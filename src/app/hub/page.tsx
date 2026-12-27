@@ -7,5 +7,5 @@ export const dynamic = "force-dynamic";
 export default async function HubPage() {
   const user = await getCurrentUser().catch(() => null);
   if (!user) redirect("/login");
-  return <HubMenu user={{ name: user.name, email: user.email }} />;
+  return <HubMenu user={{ name: user.name, email: user.email, role: user.role }} />;
 }

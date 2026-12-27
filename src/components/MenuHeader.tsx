@@ -14,7 +14,15 @@ const IconMoon = () => (
   </svg>
 );
 
-export default function MenuHeader({ userName }: { userName?: string }) {
+export default function MenuHeader({
+  userName,
+  isAdmin = false,
+  active = "menu",
+}: {
+  userName?: string;
+  isAdmin?: boolean;
+  active?: "menu" | "admin";
+}) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
@@ -53,6 +61,33 @@ export default function MenuHeader({ userName }: { userName?: string }) {
             Azeite<span className="text-[var(--accent-text)]">Racing</span>
           </span>
         </Link>
+
+        <nav className="hidden items-center gap-1 sm:flex" aria-label="Navegação principal">
+          {isAdmin && (
+            <Link
+              href="/admin"
+              aria-current={active === "admin" ? "page" : undefined}
+              className={`inline-flex h-8 items-center border px-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors ${
+                active === "admin"
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                  : "border-[var(--accent-border)] text-[var(--accent-text)] hover:bg-[var(--accent-soft)]"
+              }`}
+            >
+              Admin
+            </Link>
+          )}
+          <Link
+            href="/hub"
+            aria-current={active === "menu" ? "page" : undefined}
+            className={`inline-flex h-8 items-center border px-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors ${
+              active === "menu"
+                ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                : "border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+            }`}
+          >
+            Menu
+          </Link>
+        </nav>
 
         <div className="flex items-center gap-2">
           {userName && (

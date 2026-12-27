@@ -5,7 +5,7 @@ import MenuHeader from "./MenuHeader";
 
 const SLOTS = ["01", "02", "03"];
 
-export default function SingleplayerSaves({ userName }: { userName: string }) {
+export default function SingleplayerSaves({ userName, isAdmin = false }: { userName: string; isAdmin?: boolean }) {
   const firstName = userName.split(" ")[0] || userName;
   const [notice, setNotice] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -24,7 +24,7 @@ export default function SingleplayerSaves({ userName }: { userName: string }) {
 
   return (
     <div className="landing flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
-      <MenuHeader userName={firstName} />
+      <MenuHeader userName={firstName} isAdmin={isAdmin} active="menu" />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <nav aria-label="Navegação" className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">

@@ -67,7 +67,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [me, setMe] = useState<{ id: number; name: string; email: string } | null>(null);
+  const [me, setMe] = useState<{ id: number; name: string; email: string; role: "user" | "admin" } | null>(null);
 
   useEffect(() => {
     fetch("/api/data", { cache: "no-store" })
@@ -157,6 +157,15 @@ export default function Home() {
           <div className="flex items-center gap-2">
             {me ? (
               <>
+                {me.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    title="Painel administrativo"
+                    className="hidden h-9 items-center border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-text)] transition-colors hover:border-[var(--accent)] sm:inline-flex"
+                  >
+                    Admin
+                  </Link>
+                )}
                 <Link
                   href="/hub"
                   title="Menu principal"
@@ -228,6 +237,15 @@ export default function Home() {
               <div className="mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-3">
                 {me ? (
                   <>
+                    {me.role === "admin" && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMenuOpen(false)}
+                        className="inline-flex h-10 items-center justify-center border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-text)]"
+                      >
+                        Admin
+                      </Link>
+                    )}
                     <Link
                       href="/hub"
                       onClick={() => setMenuOpen(false)}
