@@ -8,7 +8,7 @@ export default function TrackMap({ path, className = "", color = "#f3f4f6", widt
   return (
     <svg viewBox={`${t.minX - pad} ${t.minY - pad} ${t.w + pad * 2} ${t.h + pad * 2}`} className={className}>
       <path d={d} fill="none" stroke={color} strokeWidth={width * s} strokeLinejoin="round" />
-      <circle cx={t.pts[0][0]} cy={t.pts[0][1]} r={s * 3} fill="#e10600" />
+      <circle cx={t.pts[0][0]} cy={t.pts[0][1]} r={s * 3} fill="#facc15" />
     </svg>
   );
 }

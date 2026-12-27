@@ -6,7 +6,7 @@ export function Header({ title, sub, children }: { title: string; sub?: string; 
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="relative pl-4">
-        <span className="absolute left-0 top-0.5 h-full w-1 rounded-full bg-gradient-to-b from-f1 via-red-500 to-transparent" />
+        <span className="absolute left-0 top-0.5 h-full w-1 rounded-full bg-gradient-to-b from-f1 via-yellow-400 to-transparent" />
         <h1 className="text-3xl font-black uppercase italic leading-none tracking-tight md:text-4xl">{title}</h1>
         {sub && <p className="mt-1.5 text-sm text-gray-400">{sub}</p>}
       </div>
@@ -38,7 +38,7 @@ type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { tone?: "primary" | "
 export function Btn({ tone = "ghost", small, className = "", ...p }: BtnProps) {
   const tones = {
     primary:
-      "border-transparent bg-gradient-to-b from-red-500 to-[#c20500] text-white shadow-[0_6px_20px_-8px_rgba(225,6,0,0.9),inset_0_1px_0_rgba(255,255,255,0.25)] hover:from-red-400 hover:to-red-600",
+      "border-transparent bg-gradient-to-b from-yellow-300 via-yellow-400 to-amber-500 text-black shadow-[0_6px_20px_-8px_rgba(250,204,21,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:from-yellow-200 hover:to-amber-400",
     ghost:
       "border-line bg-panel2/80 text-gray-200 hover:border-gray-500 hover:bg-panel2 hover:text-white",
     danger:

@@ -87,7 +87,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       <aside className="relative z-40 border-b border-line/80 bg-ink/90 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-4 lg:py-5">
           <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-red-500 to-[#a30300] text-lg font-black italic text-white shadow-[0_8px_20px_-6px_rgba(225,6,0,0.85)] transition group-hover:scale-105">
+            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 text-lg font-black italic text-black shadow-[0_8px_20px_-6px_rgba(250,204,21,0.75)] transition group-hover:scale-105">
               <span className="absolute inset-x-0 top-0 h-1 checker opacity-60" />
               F1
             </span>
@@ -121,7 +121,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                       onClick={() => setOpen(false)}
                       className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-150 ${
                         on
-                          ? "bg-gradient-to-r from-f1/25 via-f1/10 to-transparent text-white shadow-[inset_0_0_0_1px_rgba(225,6,0,0.25)]"
+                          ? "bg-gradient-to-r from-f1/25 via-f1/10 to-transparent text-white shadow-[inset_0_0_0_1px_rgba(250,204,21,0.35)]"
                           : "text-gray-400 hover:bg-panel hover:text-white"
                       }`}
                     >
@@ -132,7 +132,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                       />
                       <span
                         className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-center text-[13px] transition ${
-                          on ? "bg-f1/20 text-red-200" : "bg-panel2/60 text-gray-500 group-hover:text-gray-200"
+                          on ? "bg-f1/20 text-yellow-200" : "bg-panel2/60 text-gray-500 group-hover:text-gray-200"
                         }`}
                       >
                         {icon}
@@ -158,13 +158,13 @@ export default function Shell({ children }: { children: ReactNode }) {
         {data && (
           <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-ink/75 px-4 py-2.5 text-xs backdrop-blur-xl lg:px-7">
             <span className="flex items-center gap-2 font-bold uppercase tracking-[0.16em] text-gray-300">
-              <span className="h-2 w-2 rounded-full bg-f1 shadow-[0_0_10px_rgba(225,6,0,0.9)]" />
+              <span className="h-2 w-2 rounded-full bg-f1 shadow-[0_0_10px_rgba(250,204,21,0.9)]" />
               {season?.name ?? "Sem temporada"} <span className="text-gray-600">·</span> {season?.year ?? "—"}
             </span>
             {ev && (
               <Link
                 href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"}
-                className="group flex items-center gap-2 rounded-full border border-f1/30 bg-f1/10 px-3 py-1 font-semibold text-red-200 transition hover:border-f1/60 hover:bg-f1/20 hover:text-white"
+                className="group flex items-center gap-2 rounded-full border border-f1/30 bg-f1/10 px-3 py-1 font-semibold text-yellow-200 transition hover:border-f1/60 hover:bg-f1/20 hover:text-yellow-100"
               >
                 <span className="max-w-[52vw] truncate">
                   Próximo: {ev.circuit?.flag} {ev.circuit?.name} · {SESSION_LABEL[ev.type]}
@@ -184,7 +184,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                   <div className="mb-1 text-3xl">🔌</div>
                   {error}
                   <br />
-                  <button className="mt-4 rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-5 py-2 font-bold text-white shadow-lg transition hover:brightness-110" onClick={refresh}>
+                  <button className="mt-4 rounded-lg bg-gradient-to-b from-yellow-300 to-amber-500 px-5 py-2 font-bold text-black shadow-lg transition hover:brightness-110" onClick={refresh}>
                     Tentar novamente
                   </button>
                 </div>

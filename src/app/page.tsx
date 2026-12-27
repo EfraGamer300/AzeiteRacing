@@ -17,7 +17,7 @@ export default function Dashboard() {
   const cName = (id?: number) => data.circuits.find((c) => c.id === id)?.name ?? "—";
 
   const stats = [
-    { label: "Equipes", value: data.teams.length, href: "/equipes", icon: "⛨", accent: "from-red-500/25 to-transparent", text: "text-red-300" },
+    { label: "Equipes", value: data.teams.length, href: "/equipes", icon: "⛨", accent: "from-yellow-400/20 to-transparent", text: "text-yellow-300" },
     { label: "Carros no grid", value: entrants(data).length, href: "/admin", icon: "🏎", accent: "from-sky-500/20 to-transparent", text: "text-sky-300" },
     { label: "Circuitos", value: data.circuits.length, href: "/circuitos", icon: "➰", accent: "from-amber-500/20 to-transparent", text: "text-amber-300" },
     { label: "Etapas concluídas", value: `${finished.length}/${rounds.length}`, href: "/calendario", icon: "🏁", accent: "from-emerald-500/20 to-transparent", text: "text-emerald-300" },
@@ -47,7 +47,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="fade-up relative overflow-hidden rounded-2xl border border-line/80 bg-gradient-to-br from-[#1a0c0d] via-panel to-[#0c0f14] shadow-[0_25px_60px_-35px_rgba(0,0,0,1)] lg:col-span-2">
+        <section className="fade-up relative overflow-hidden rounded-2xl border border-line/80 bg-gradient-to-br from-[#1f1a08] via-panel to-[#0c0f14] shadow-[0_25px_60px_-35px_rgba(0,0,0,1)] lg:col-span-2">
           <div className="checker absolute inset-x-0 top-0 h-2 opacity-50" />
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-f1/15 blur-3xl" />
           <div className="relative p-5 md:p-6">
@@ -81,7 +81,7 @@ export default function Dashboard() {
                           findSession(data, ev.round.id, t)?.status === "done"
                             ? "border-emerald-500/30 bg-emerald-950/50 text-emerald-300"
                             : t === ev.type
-                              ? "border-f1/60 bg-f1 text-white shadow-[0_6px_18px_-6px_rgba(225,6,0,0.9)]"
+                              ? "border-f1/60 bg-f1 text-black shadow-[0_6px_18px_-6px_rgba(250,204,21,0.8)]"
                               : "border-line bg-panel2/60 text-gray-400"
                         }`}
                       >
@@ -91,7 +91,7 @@ export default function Dashboard() {
                   </div>
                   <Link
                     href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-red-500 to-[#bd0500] px-5 py-2.5 text-sm font-black uppercase italic tracking-wide text-white shadow-[0_10px_28px_-10px_rgba(225,6,0,0.95)] transition hover:-translate-y-0.5 hover:brightness-110"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-yellow-300 to-amber-500 px-5 py-2.5 text-sm font-black uppercase italic tracking-wide text-black shadow-[0_10px_28px_-10px_rgba(250,204,21,0.85)] transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     Ir para a pista <span>→</span>
                   </Link>
@@ -103,7 +103,7 @@ export default function Dashboard() {
             ) : (
               <Empty>
                 {rounds.length ? "🏆 Temporada encerrada! Veja os campeões ou crie uma nova temporada." : "Calendário vazio."}{" "}
-                <Link href="/temporada" className="text-red-400 underline">Temporada</Link>
+                <Link href="/temporada" className="text-yellow-400 underline">Temporada</Link>
               </Empty>
             )}
           </div>
@@ -130,7 +130,7 @@ export default function Dashboard() {
         {table &&
           ([["Campeonato de pilotos", table.drivers, "/campeonato/pilotos"], ["Construtores", table.teams, "/campeonato/construtores"]] as const).map(
             ([title, list, href]) => (
-              <Card key={title} title={title} right={<Link href={href} className="text-xs font-semibold text-red-400 transition hover:text-red-300">ver tudo →</Link>}>
+              <Card key={title} title={title} right={<Link href={href} className="text-xs font-semibold text-yellow-400 transition hover:text-yellow-300">ver tudo →</Link>}>
                 <ol className="space-y-1 text-sm">
                   {list.slice(0, 5).map((x, i) => (
                     <li key={x.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 transition hover:bg-white/[0.03]">
@@ -156,7 +156,7 @@ export default function Dashboard() {
                   <span className="flex min-w-0 items-center gap-1.5 truncate">
                     <span>{data.circuits.find((c) => c.id === r.circuitId)?.flag}</span>
                     <span className="truncate">{cName(r.circuitId)}</span>
-                    {r.sprint && <span className="shrink-0 rounded bg-f1/90 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide">Sprint</span>}
+                    {r.sprint && <span className="shrink-0 rounded bg-f1/90 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-black">Sprint</span>}
                   </span>
                   <span className="shrink-0 text-xs tabular-nums text-gray-500">
                     {new Date(r.date + "T12:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}

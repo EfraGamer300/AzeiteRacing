@@ -5,7 +5,7 @@
   --color-panel: #11141a;
   --color-panel2: #1a1e27;
   --color-line: #262b36;
-  --color-f1: #e10600;
+  --color-f1: #facc15;
   --font-sans: var(--font-racing), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -19,7 +19,7 @@ html {
 
 body {
   background:
-    radial-gradient(1100px 520px at 85% -12%, rgba(225, 6, 0, 0.22) 0%, transparent 62%),
+    radial-gradient(1100px 520px at 85% -12%, rgba(250, 204, 21, 0.16) 0%, transparent 62%),
     radial-gradient(900px 500px at -10% 110%, rgba(38, 70, 140, 0.16) 0%, transparent 60%),
     #07080b;
   min-height: 100vh;
@@ -42,7 +42,7 @@ body::before {
 }
 
 ::selection {
-  background: rgba(225, 6, 0, 0.55);
+  background: rgba(250, 204, 21, 0.35);
   color: #fff;
 }
 
@@ -75,8 +75,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #e10600;
-  box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.22);
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
   background: #0e1117;
 }
 input::placeholder,
@@ -90,13 +90,13 @@ input[type="color"] {
 }
 input[type="checkbox"] {
   width: auto;
-  accent-color: #e10600;
+  accent-color: #facc15;
   cursor: pointer;
 }
 input[type="range"] {
   padding: 0;
   border: 0;
-  accent-color: #e10600;
+  accent-color: #facc15;
   box-shadow: none;
 }
 
@@ -162,7 +162,7 @@ tbody tr:hover {
 }
 
 .text-glow {
-  text-shadow: 0 0 28px rgba(225, 6, 0, 0.45);
+  text-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
 }
 
 @keyframes narr-in {
