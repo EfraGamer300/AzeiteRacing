@@ -19,31 +19,31 @@ const NAV_GROUPS: { label: string; items: [string, string, string][] }[] = [
     label: "Corrida",
     items: [
       ["/dashboard", "Dashboard", "▦"],
-      ["/temporada", "Temporada", "◷"],
-      ["/calendario", "Calendário", "🗓"],
-      ["/classificacao", "Classificação", "⏱"],
-      ["/corrida", "Corrida", "🏁"],
-      ["/historico", "Histórico", "📊"],
+      ["/dashboard/temporada", "Temporada", "◷"],
+      ["/dashboard/calendario", "Calendário", "🗓"],
+      ["/dashboard/classificacao", "Classificação", "⏱"],
+      ["/dashboard/corrida", "Corrida", "🏁"],
+      ["/dashboard/historico", "Histórico", "📊"],
     ],
   },
   {
     label: "Categoria",
     items: [
-      ["/equipes", "Equipes", "⛨"],
-      ["/pilotos", "Pilotos", "👤"],
-      ["/circuitos", "Circuitos", "➰"],
+      ["/dashboard/equipes", "Equipes", "⛨"],
+      ["/dashboard/pilotos", "Pilotos", "👤"],
+      ["/dashboard/circuitos", "Circuitos", "➰"],
     ],
   },
   {
     label: "Campeonato",
     items: [
-      ["/campeonato/pilotos", "Camp. Pilotos", "🏆"],
-      ["/campeonato/construtores", "Construtores", "🛠"],
+      ["/dashboard/campeonato/pilotos", "Camp. Pilotos", "🏆"],
+      ["/dashboard/campeonato/construtores", "Construtores", "🛠"],
     ],
   },
   {
     label: "Sistema",
-    items: [["/admin", "Administração", "⚙"]],
+    items: [["/dashboard/admin", "Administração", "⚙"]],
   },
 ];
 
@@ -118,7 +118,7 @@ export default function Shell({ children, user }: { children: ReactNode; user: {
               <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">{g.label}</div>
               <div className="flex flex-col gap-0.5">
                 {g.items.map(([href, label, icon]) => {
-                  const on = href === "/" ? path === "/" : path.startsWith(href);
+                  const on = href === "/dashboard" ? path === "/dashboard" : path.startsWith(href);
                   return (
                     <Link
                       key={href}
@@ -180,7 +180,7 @@ export default function Shell({ children, user }: { children: ReactNode; user: {
             </span>
             {ev && (
               <Link
-                href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"}
+                href={ev.type === "RACE" || ev.type === "SPRINT" ? "/dashboard/corrida" : "/dashboard/classificacao"}
                 className="group flex items-center gap-2 rounded-full border border-f1/30 bg-f1/10 px-3 py-1 font-semibold text-yellow-200 transition hover:border-f1/60 hover:bg-f1/20 hover:text-yellow-100"
               >
                 <span className="max-w-[52vw] truncate">

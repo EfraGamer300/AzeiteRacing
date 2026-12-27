@@ -21,7 +21,7 @@ export default function SeasonPage() {
   return (
     <div>
       <Header title="Temporada" sub={season ? `${season.name} ${season.year} · ${done.length} de ${rounds.length} etapas concluídas` : "Nenhuma temporada"}>
-        <Link href="/calendario" className="rounded-lg bg-f1 px-4 py-2 text-sm font-bold">Editar calendário</Link>
+        <Link href="/dashboard/calendario" className="rounded-lg bg-f1 px-4 py-2 text-sm font-bold">Editar calendário</Link>
       </Header>
       {champion && table?.drivers[0] && <div className="mb-4 rounded-xl border border-amber-500 bg-amber-950/40 p-4 text-lg font-black">🏆 Campeão: {table.drivers[0].name} · Construtores: {table.teams[0]?.name}</div>}
       <div className="mb-4 h-2 overflow-hidden rounded bg-panel2"><div className="h-full bg-f1" style={{ width: `${rounds.length ? (done.length / rounds.length) * 100 : 0}%` }} /></div>

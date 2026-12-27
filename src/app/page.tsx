@@ -56,10 +56,10 @@ const IconClose = () => (
 const NAV = [
   ["/", "Início"],
   ["/dashboard", "Dashboard"],
-  ["/calendario", "Calendário"],
-  ["/equipes", "Equipes"],
-  ["/pilotos", "Pilotos"],
-  ["/campeonato/pilotos", "Ranking"],
+  ["/dashboard/calendario", "Calendário"],
+  ["/dashboard/equipes", "Equipes"],
+  ["/dashboard/pilotos", "Pilotos"],
+  ["/dashboard/campeonato/pilotos", "Ranking"],
 ] as const;
 
 export default function Home() {
@@ -285,14 +285,14 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/corrida"
+                  href="/dashboard/corrida"
                   className="inline-flex h-11 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap border border-[var(--accent)] bg-[var(--accent)] px-6 text-sm font-medium tracking-[0.01em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
                 >
                   <IconPlay />
                   Assistir Corrida
                 </Link>
                 <Link
-                  href="/campeonato/pilotos"
+                  href="/dashboard/campeonato/pilotos"
                   className="inline-flex h-11 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap border border-[var(--border)] bg-transparent px-6 text-sm font-medium tracking-[0.01em] text-[var(--fg)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]"
                 >
                   Explorar Ranking
@@ -322,7 +322,7 @@ export default function Home() {
             <section className="space-y-4 lg:col-span-7">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                 <h2 className="font-display text-lg font-semibold tracking-tight">Últimos Resultados</h2>
-                <Link href="/historico" className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent-text)] hover:underline">
+                <Link href="/dashboard/historico" className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent-text)] hover:underline">
                   Histórico completo →
                 </Link>
               </div>
@@ -337,7 +337,7 @@ export default function Home() {
               ) : doneRaces.length === 0 ? (
                 <div className="border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--fg-muted)]">
                   Nenhuma corrida disputada ainda.{" "}
-                  <Link href="/corrida" className="text-[var(--accent-text)] hover:underline">
+                  <Link href="/dashboard/corrida" className="text-[var(--accent-text)] hover:underline">
                     Vá para a pista →
                   </Link>
                 </div>
@@ -352,7 +352,7 @@ export default function Home() {
                     return (
                       <Link
                         key={round.id}
-                        href="/historico"
+                        href="/dashboard/historico"
                         className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--surface-muted)]/60"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
@@ -408,7 +408,7 @@ export default function Home() {
                   <IconTrophy />
                   <h2 className="font-display text-lg font-semibold tracking-tight">Top 5 Geral</h2>
                 </div>
-                <Link href="/campeonato/pilotos" className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent-text)] hover:underline">
+                <Link href="/dashboard/campeonato/pilotos" className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent-text)] hover:underline">
                   Completo →
                 </Link>
               </div>
@@ -430,7 +430,7 @@ export default function Home() {
                     {topDrivers.map((d, i) => (
                       <Link
                         key={d.id}
-                        href="/campeonato/pilotos"
+                        href="/dashboard/campeonato/pilotos"
                         className="grid grid-cols-[2rem_1fr_2.5rem_2.5rem_3rem] items-center px-3 py-2.5 text-sm transition-colors hover:bg-[var(--surface-muted)]/60"
                       >
                         <span className={`font-mono text-xs font-semibold tabular-nums ${i === 0 ? "text-[var(--accent-text)]" : "text-[var(--fg-subtle)]"}`}>
@@ -467,7 +467,7 @@ export default function Home() {
             </div>
             {season ? (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Link className="group block" href="/temporada">
+                <Link className="group block" href="/dashboard/temporada">
                   <div className="h-full border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] transition-colors group-hover:border-[var(--accent)]">
                     <div className="flex h-full flex-col justify-between gap-4 px-5 py-4">
                       <div className="space-y-3">

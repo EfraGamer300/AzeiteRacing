@@ -17,10 +17,10 @@ export default function Dashboard() {
   const cName = (id?: number) => data.circuits.find((c) => c.id === id)?.name ?? "—";
 
   const stats = [
-    { label: "Equipes", value: data.teams.length, href: "/equipes", icon: "⛨", accent: "from-yellow-400/20 to-transparent", text: "text-yellow-300" },
-    { label: "Carros no grid", value: entrants(data).length, href: "/admin", icon: "🏎", accent: "from-sky-500/20 to-transparent", text: "text-sky-300" },
-    { label: "Circuitos", value: data.circuits.length, href: "/circuitos", icon: "➰", accent: "from-amber-500/20 to-transparent", text: "text-amber-300" },
-    { label: "Etapas concluídas", value: `${finished.length}/${rounds.length}`, href: "/calendario", icon: "🏁", accent: "from-emerald-500/20 to-transparent", text: "text-emerald-300" },
+    { label: "Equipes", value: data.teams.length, href: "/dashboard/equipes", icon: "⛨", accent: "from-yellow-400/20 to-transparent", text: "text-yellow-300" },
+    { label: "Carros no grid", value: entrants(data).length, href: "/dashboard/admin", icon: "🏎", accent: "from-sky-500/20 to-transparent", text: "text-sky-300" },
+    { label: "Circuitos", value: data.circuits.length, href: "/dashboard/circuitos", icon: "➰", accent: "from-amber-500/20 to-transparent", text: "text-amber-300" },
+    { label: "Etapas concluídas", value: `${finished.length}/${rounds.length}`, href: "/dashboard/calendario", icon: "🏁", accent: "from-emerald-500/20 to-transparent", text: "text-emerald-300" },
   ];
 
   return (
@@ -90,7 +90,7 @@ export default function Dashboard() {
                     ))}
                   </div>
                   <Link
-                    href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"}
+                    href={ev.type === "RACE" || ev.type === "SPRINT" ? "/dashboard/corrida" : "/dashboard/classificacao"}
                     className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-yellow-300 to-amber-500 px-5 py-2.5 text-sm font-black uppercase italic tracking-wide text-black shadow-[0_10px_28px_-10px_rgba(250,204,21,0.85)] transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     Ir para a pista <span>→</span>
@@ -103,7 +103,7 @@ export default function Dashboard() {
             ) : (
               <Empty>
                 {rounds.length ? "🏆 Temporada encerrada! Veja os campeões ou crie uma nova temporada." : "Calendário vazio."}{" "}
-                <Link href="/temporada" className="text-yellow-400 underline">Temporada</Link>
+                <Link href="/dashboard/temporada" className="text-yellow-400 underline">Temporada</Link>
               </Empty>
             )}
           </div>
@@ -128,7 +128,7 @@ export default function Dashboard() {
         </Card>
 
         {table &&
-          ([["Campeonato de pilotos", table.drivers, "/campeonato/pilotos"], ["Construtores", table.teams, "/campeonato/construtores"]] as const).map(
+          ([["Campeonato de pilotos", table.drivers, "/dashboard/campeonato/pilotos"], ["Construtores", table.teams, "/dashboard/campeonato/construtores"]] as const).map(
             ([title, list, href]) => (
               <Card key={title} title={title} right={<Link href={href} className="text-xs font-semibold text-yellow-400 transition hover:text-yellow-300">ver tudo →</Link>}>
                 <ol className="space-y-1 text-sm">

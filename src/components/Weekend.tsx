@@ -22,7 +22,7 @@ export default function Weekend({ mode }: { mode: "quali" | "race" }) {
   const title = mode === "race" ? "Corrida" : "Classificação e treinos";
   const round = rounds.find((r) => r.id === roundId) ?? next?.round ?? rounds.at(-1);
   const circuit = round && data.circuits.find((c) => c.id === round.circuitId);
-  if (!season || !round || !circuit) return <><Header title={title} /><Empty>Nenhuma etapa no calendário. <Link className="text-yellow-400 underline" href="/calendario">Montar calendário</Link></Empty></>;
+  if (!season || !round || !circuit) return <><Header title={title} /><Empty>Nenhuma etapa no calendário. <Link className="text-yellow-400 underline" href="/dashboard/calendario">Montar calendário</Link></Empty></>;
 
   const all = weekend(round.sprint);
   const mine = all.filter((t) => (mode === "race" ? isRace(t) : !isRace(t)));
@@ -53,7 +53,7 @@ export default function Weekend({ mode }: { mode: "quali" | "race" }) {
           const here = mine.includes(t);
           const label = `${done(t) ? "✓ " : playable(t) ? "● " : "🔒 "}${SESSION_LABEL[t]}`;
           return here ? <Btn key={t} tone={t === type ? "primary" : "ghost"} onClick={() => setPicked(t)}>{label}</Btn> : (
-            <Link key={t} href={mode === "race" ? "/classificacao" : "/corrida"} className="rounded-lg border border-dashed border-line px-3 py-2 text-sm font-bold text-gray-500 hover:text-white">{label}</Link>
+            <Link key={t} href={mode === "race" ? "/dashboard/classificacao" : "/dashboard/corrida"} className="rounded-lg border border-dashed border-line px-3 py-2 text-sm font-bold text-gray-500 hover:text-white">{label}</Link>
           );
         })}
       </div>
@@ -66,7 +66,7 @@ export default function Weekend({ mode }: { mode: "quali" | "race" }) {
             <div className="text-sm">
               <h2 className="text-lg font-black">🔒 {SESSION_LABEL[type]} ainda bloqueada</h2>
               {prevPending.length > 0 ? <p className="text-gray-400">Há {prevPending.length} etapa(s) anterior(es) sem corrida concluída.</p> : blocker && <p className="text-gray-400">Conclua primeiro: <b className="text-white">{SESSION_LABEL[blocker]}</b></p>}
-              {!prevPending.length && blocker && (mode === "race") !== isRace(blocker) && <Link className="mt-3 inline-block rounded-lg bg-f1 px-4 py-2 font-bold" href={mode === "race" ? "/classificacao" : "/corrida"}>Ir para {SESSION_LABEL[blocker]}</Link>}
+              {!prevPending.length && blocker && (mode === "race") !== isRace(blocker) && <Link className="mt-3 inline-block rounded-lg bg-f1 px-4 py-2 font-bold" href={mode === "race" ? "/dashboard/classificacao" : "/dashboard/corrida"}>Ir para {SESSION_LABEL[blocker]}</Link>}
             </div>
           </div>
         </Card>

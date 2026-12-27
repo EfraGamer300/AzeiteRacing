@@ -28,7 +28,7 @@ export default function Admin() {
         <Btn tone="primary" onClick={save}>Salvar configurações</Btn>
       </Header>
       <div className="mb-4 grid grid-cols-2 gap-2 text-sm font-bold md:grid-cols-4">
-        {[["/equipes", "Equipes"], ["/pilotos", "Pilotos e contratos"], ["/circuitos", "Circuitos"], ["/calendario", "Calendário e Sprints"], ["/temporada", "Reiniciar temporadas"], ["/corrida", "SC, VSC e bandeiras (ao vivo)"], ["/historico", "Resultados e penalidades"], ["/classificacao", "Sessões de classificação"]].map(([h, l]) => (
+        {[["/dashboard/equipes", "Equipes"], ["/dashboard/pilotos", "Pilotos e contratos"], ["/dashboard/circuitos", "Circuitos"], ["/dashboard/calendario", "Calendário e Sprints"], ["/dashboard/temporada", "Reiniciar temporadas"], ["/dashboard/corrida", "SC, VSC e bandeiras (ao vivo)"], ["/dashboard/historico", "Resultados e penalidades"], ["/dashboard/classificacao", "Sessões de classificação"]].map(([h, l]) => (
           <Link key={h} href={h} className="rounded-lg border border-line bg-panel p-3 hover:border-f1">{l} →</Link>
         ))}
       </div>

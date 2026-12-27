@@ -86,18 +86,24 @@ npx tsx scripts/sim.test.ts
 ```
 src/
 ├── app/                  # Rotas (App Router)
-│   ├── page.tsx          # Dashboard
-│   ├── corrida/          # Corrida ao vivo
-│   ├── classificacao/    # Classificação (treinos/Q)
-│   ├── calendario/       # Calendário da temporada
-│   ├── campeonato/       # Campeonato de pilotos e construtores
-│   ├── circuitos/        # Circuitos
-│   ├── equipes/          # Equipes
-│   ├── pilotos/          # Pilotos
-│   ├── temporada/        # Temporada
-│   ├── historico/        # Histórico
-│   ├── admin/            # Administração
-│   └── api/              # data, session, action, health
+│   ├── page.tsx          # Landing pública
+│   ├── login/            # Login
+│   ├── register/         # Cadastro
+│   ├── (app)/            # Área autenticada
+│   │   ├── layout.tsx    # Shell + proteção de sessão
+│   │   └── dashboard/    # Base de todas as telas do painel
+│   │       ├── page.tsx  # Dashboard
+│   │       ├── corrida/  # Corrida ao vivo
+│   │       ├── classificacao/ # Classificação (treinos/Q)
+│   │       ├── calendario/    # Calendário da temporada
+│   │       ├── campeonato/    # Campeonato de pilotos e construtores
+│   │       ├── circuitos/     # Circuitos
+│   │       ├── equipes/       # Equipes
+│   │       ├── pilotos/       # Pilotos
+│   │       ├── temporada/     # Temporada
+│   │       ├── historico/     # Histórico
+│   │       └── admin/         # Administração
+│   └── api/              # data, session, action, health, auth
 ├── components/           # RaceCanvas, TrackMap, LiveSession, Narration,
 │                         # RacePanels, Chart, Championship, Shell, ui...
 ├── engine/               # Motor: core, race, qualifying, narration, types

@@ -13,7 +13,7 @@ export default function Calendar() {
   const rounds = season ? seasonRounds(data, season.id) : [];
   const next = nextEvent(data);
   const [add, setAdd] = useState<number>(data.circuits[0]?.id ?? 0);
-  if (!season) return <><Header title="Calendário" /><Empty>Crie uma temporada em <Link className="text-yellow-400 underline" href="/temporada">Temporada</Link>.</Empty></>;
+  if (!season) return <><Header title="Calendário" /><Empty>Crie uma temporada em <Link className="text-yellow-400 underline" href="/dashboard/temporada">Temporada</Link>.</Empty></>;
   const upd = (id: number, fields: Record<string, unknown>) => act({ action: "round.update", id, ...fields });
 
   return (
