@@ -89,7 +89,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
             <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 text-lg font-black italic text-black shadow-[0_8px_20px_-6px_rgba(250,204,21,0.75)] transition group-hover:scale-105">
               <span className="absolute inset-x-0 top-0 h-1 checker opacity-60" />
-              F1
+              FA
             </span>
             <span className="text-[13px] font-bold uppercase leading-[1.05] tracking-wider">
               Manager
