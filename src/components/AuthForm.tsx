@@ -26,7 +26,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         setLoading(false);
         return;
       }
-      window.location.href = "/dashboard";
+      window.location.href = "/hub";
     } catch {
       setError("Falha de conexão. Tente novamente.");
       setLoading(false);

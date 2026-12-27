@@ -16,6 +16,10 @@ export const useGame = () => useContext(Ctx)!;
 
 const NAV_GROUPS: { label: string; items: [string, string, string][] }[] = [
   {
+    label: "Principal",
+    items: [["/hub", "Menu principal", "⌂"]],
+  },
+  {
     label: "Corrida",
     items: [
       ["/dashboard", "Dashboard", "▦"],
@@ -91,7 +95,7 @@ export default function Shell({ children, user }: { children: ReactNode; user: {
     <div className="min-h-screen lg:flex">
       <aside className="relative z-40 border-b border-line/80 bg-ink/90 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-4 lg:py-5">
-          <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <Link href="/hub" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
             <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 text-lg font-black italic text-black shadow-[0_8px_20px_-6px_rgba(250,204,21,0.75)] transition group-hover:scale-105">
               <span className="absolute inset-x-0 top-0 h-1 checker opacity-60" />
               FA
@@ -118,7 +122,7 @@ export default function Shell({ children, user }: { children: ReactNode; user: {
               <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">{g.label}</div>
               <div className="flex flex-col gap-0.5">
                 {g.items.map(([href, label, icon]) => {
-                  const on = href === "/dashboard" ? path === "/dashboard" : path.startsWith(href);
+                  const on = href === "/dashboard" ? path === "/dashboard" : href === "/hub" ? false : path.startsWith(href);
                   return (
                     <Link
                       key={href}

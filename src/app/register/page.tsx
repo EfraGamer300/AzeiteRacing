@@ -6,6 +6,6 @@ export const dynamic = "force-dynamic";
 
 export default async function RegisterPage() {
   const user = await getCurrentUser().catch(() => null);
-  if (user) redirect("/dashboard");
+  if (user) redirect("/hub");
   return <AuthForm mode="register" />;
 }

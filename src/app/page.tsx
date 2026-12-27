@@ -55,7 +55,7 @@ const IconClose = () => (
 
 const NAV = [
   ["/", "Início"],
-  ["/dashboard", "Dashboard"],
+  ["/hub", "Jogar"],
   ["/dashboard/calendario", "Calendário"],
   ["/dashboard/equipes", "Equipes"],
   ["/dashboard/pilotos", "Pilotos"],
@@ -157,9 +157,13 @@ export default function Home() {
           <div className="flex items-center gap-2">
             {me ? (
               <>
-                <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)] xl:inline">
-                  Olá, {me.name.split(" ")[0]}
-                </span>
+                <Link
+                  href="/hub"
+                  title="Menu principal"
+                  className="hidden h-9 items-center border border-[var(--accent)] bg-[var(--accent)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:inline-flex"
+                >
+                  Menu
+                </Link>
                 <button
                   type="button"
                   onClick={logout}
@@ -225,11 +229,11 @@ export default function Home() {
                 {me ? (
                   <>
                     <Link
-                      href="/dashboard"
+                      href="/hub"
                       onClick={() => setMenuOpen(false)}
                       className="inline-flex h-10 items-center justify-center border border-[var(--accent)] bg-[var(--accent)] px-3 text-xs font-medium uppercase tracking-[0.06em] text-[var(--accent-fg)]"
                     >
-                      Meu painel
+                      Menu principal
                     </Link>
                     <button
                       type="button"
