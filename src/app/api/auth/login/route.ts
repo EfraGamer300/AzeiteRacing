@@ -2,7 +2,15 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { createSession, ensureAuthTables, SESSION_COOKIE, sessionCookieOptions, verifyPassword } from "@/lib/auth";
+import {
+  createSession,
+  ensureAuthTables,
+  hashPassword,
+  needsPasswordRehash,
+  SESSION_COOKIE,
+  sessionCookieOptions,
+  verifyPassword,
+} from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +27,16 @@ export async function POST(req: Request) {
     const [row] = await db.select().from(users).where(eq(users.email, email)).limit(1);
     if (!row || !(await verifyPassword(password, row.passwordHash))) {
       return NextResponse.json({ error: "E-mail ou senha inválidos." }, { status: 401 });
+    }
+
+    // Migração transparente: scrypt legado (ou Argon2id com parâmetros antigos) vira Argon2id OWASP.
+    if (needsPasswordRehash(row.passwordHash)) {
+      try {
+        const passwordHash = await hashPassword(password);
+        await db.update(users).set({ passwordHash }).where(eq(users.id, row.id));
+      } catch (err) {
+        console.error("password rehash error", err);
+      }
     }
 
     const { token, expiresAt } = await createSession(row.id);
