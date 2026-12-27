@@ -7,6 +7,63 @@
   --color-line: #262b36;
   --color-f1: #facc15;
   --font-sans: var(--font-racing), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Tokens do tema da landing (inspirado no AzeiteSoccer) */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-elevated: #ffffff;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --fg: #09090b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
+  --accent: #fff112;
+  --accent-hover: #efe100;
+  --accent-fg: #09090b;
+  --accent-soft: #fefce8;
+  --accent-border: #e0d300;
+  --accent-text: #8a6d00;
+  --live: #dc2626;
+  --live-soft: #fef2f2;
+  --live-border: #fecaca;
+  --ring: #ca8a04;
+}
+.dark {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-muted: #16161a;
+  --surface-elevated: #18181d;
+  --border: #242429;
+  --border-strong: #32323a;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --accent: #fff112;
+  --accent-hover: #f5e600;
+  --accent-fg: #09090b;
+  --accent-soft: #fff1121f;
+  --accent-border: #fff11261;
+  --accent-text: #fff112;
+  --live: #ef4444;
+  --live-soft: #ef444424;
+  --live-border: #ef444461;
+  --ring: #fff112;
+}
+.landing {
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+.dark .landing {
+  color-scheme: dark;
+}
+.landing ::selection {
+  background: var(--accent);
+  color: #09090b;
 }
 
 :root {

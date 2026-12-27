@@ -18,7 +18,7 @@ const NAV_GROUPS: { label: string; items: [string, string, string][] }[] = [
   {
     label: "Corrida",
     items: [
-      ["/", "Dashboard", "▦"],
+      ["/dashboard", "Dashboard", "▦"],
       ["/temporada", "Temporada", "◷"],
       ["/calendario", "Calendário", "🗓"],
       ["/classificacao", "Classificação", "⏱"],
