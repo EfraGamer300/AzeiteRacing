@@ -3,12 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import MenuHeader from "./MenuHeader";
 
-const SAVE_INFO = [
-  { label: "Temporada", value: "Mundial 2026" },
-  { label: "Etapa", value: "1 de 23" },
-  { label: "Último acesso", value: "Hoje" },
-  { label: "Tempo de jogo", value: "12h 40min" },
-];
+const SLOTS = ["01", "02", "03"];
 
 export default function SingleplayerSaves({ userName }: { userName: string }) {
   const firstName = userName.split(" ")[0] || userName;
@@ -62,64 +57,18 @@ export default function SingleplayerSaves({ userName }: { userName: string }) {
           </button>
         </div>
 
-        <section className="mt-6 grid gap-4 lg:grid-cols-2" aria-label="Slots de save">
-          <article className="relative overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)] lg:col-span-2">
-            <div className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)]" />
-            <div className="p-5 sm:p-6 lg:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Slot 01</span>
-                <span className="inline-flex items-center gap-1.5 border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-4 tracking-[0.06em] text-[var(--accent-text)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                  Em andamento
-                </span>
-              </div>
+        <div
+          role="status"
+          className="mt-6 flex items-start gap-2.5 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg-muted)]"
+        >
+          <span aria-hidden="true" className="mt-0.5 font-mono text-xs text-[var(--accent-text)]">●</span>
+          <p>
+            Você ainda não tem nenhum save de singleplayer. O save antigo não pertence à sua conta — crie um novo save para começar.
+          </p>
+        </div>
 
-              <div className="mt-4 flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Meu Campeonato</h2>
-                  <p className="mt-1.5 flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                    <span aria-hidden="true" className="inline-block h-3 w-1.5 rounded-sm bg-[#e10600]" />
-                    Aurora Racing
-                  </p>
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="hidden h-16 w-16 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--surface-muted)] font-display text-2xl font-bold italic text-[var(--accent-text)] sm:flex"
-                >
-                  01
-                </div>
-              </div>
-
-              <dl className="mt-6 grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-4">
-                {SAVE_INFO.map((item) => (
-                  <div key={item.label} className="bg-[var(--surface-muted)] px-3 py-2.5">
-                    <dt className="font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-[var(--fg-subtle)]">{item.label}</dt>
-                    <dd className="mt-1 truncate text-sm font-medium text-[var(--fg)]">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => showSoon("Carregar save disponível em breve.")}
-                  className="inline-flex h-11 items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 text-sm font-medium tracking-[0.01em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
-                >
-                  <span aria-hidden="true" className="text-xs">▶</span>
-                  Continuar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => showSoon("Sobrescrever save disponível em breve.")}
-                  className="inline-flex h-11 items-center justify-center border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
-                >
-                  Sobrescrever
-                </button>
-              </div>
-            </div>
-          </article>
-
-          {["02", "03"].map((slot) => (
+        <section className="mt-4 grid gap-4 md:grid-cols-3" aria-label="Slots de save">
+          {SLOTS.map((slot) => (
             <article
               key={slot}
               className="flex min-h-[280px] flex-col border border-dashed border-[var(--border-strong)] bg-[var(--surface)]/60 p-5 sm:p-6"
