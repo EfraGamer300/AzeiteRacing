@@ -14,10 +14,37 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 export const useGame = () => useContext(Ctx)!;
 
-const NAV = [
-  ["/", "Dashboard", "▦"], ["/temporada", "Temporada", "◷"], ["/calendario", "Calendário", "🗓"], ["/equipes", "Equipes", "⛨"], ["/pilotos", "Pilotos", "👤"],
-  ["/circuitos", "Circuitos", "➰"], ["/classificacao", "Classificação", "⏱"], ["/corrida", "Corrida", "🏁"], ["/campeonato/pilotos", "Camp. Pilotos", "🏆"],
-  ["/campeonato/construtores", "Construtores", "🛠"], ["/historico", "Histórico", "📊"], ["/admin", "Administração", "⚙"],
+const NAV_GROUPS: { label: string; items: [string, string, string][] }[] = [
+  {
+    label: "Corrida",
+    items: [
+      ["/", "Dashboard", "▦"],
+      ["/temporada", "Temporada", "◷"],
+      ["/calendario", "Calendário", "🗓"],
+      ["/classificacao", "Classificação", "⏱"],
+      ["/corrida", "Corrida", "🏁"],
+      ["/historico", "Histórico", "📊"],
+    ],
+  },
+  {
+    label: "Categoria",
+    items: [
+      ["/equipes", "Equipes", "⛨"],
+      ["/pilotos", "Pilotos", "👤"],
+      ["/circuitos", "Circuitos", "➰"],
+    ],
+  },
+  {
+    label: "Campeonato",
+    items: [
+      ["/campeonato/pilotos", "Camp. Pilotos", "🏆"],
+      ["/campeonato/construtores", "Construtores", "🛠"],
+    ],
+  },
+  {
+    label: "Sistema",
+    items: [["/admin", "Administração", "⚙"]],
+  },
 ];
 
 export default function Shell({ children }: { children: ReactNode }) {
@@ -53,50 +80,139 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, [notify, refresh]);
 
   const ev = data ? nextEvent(data) : null;
+  const season = data ? activeSeason(data) : null;
 
   return (
-    <div className="lg:flex">
-      <aside className="border-b border-line bg-ink/95 lg:sticky lg:top-0 lg:h-screen lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r lg:overflow-y-auto">
-        <div className="flex items-center justify-between p-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="rounded bg-f1 px-2 py-0.5 text-lg font-black italic">F1</span>
-            <span className="text-sm font-bold uppercase leading-4 tracking-wide">Manager<br /><span className="text-gray-400">Simulator</span></span>
+    <div className="min-h-screen lg:flex">
+      <aside className="relative z-40 border-b border-line/80 bg-ink/90 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between px-4 py-4 lg:py-5">
+          <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
+            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-red-500 to-[#a30300] text-lg font-black italic text-white shadow-[0_8px_20px_-6px_rgba(225,6,0,0.85)] transition group-hover:scale-105">
+              <span className="absolute inset-x-0 top-0 h-1 checker opacity-60" />
+              F1
+            </span>
+            <span className="text-[13px] font-bold uppercase leading-[1.05] tracking-wider">
+              Manager
+              <br />
+              <span className="text-gray-500 group-hover:text-gray-400">Simulator</span>
+            </span>
           </Link>
-          <button className="rounded border border-line px-3 py-1 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
+          <button
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line text-gray-300 transition hover:border-gray-500 hover:text-white lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+            aria-expanded={open}
+          >
+            {open ? "✕" : "☰"}
+          </button>
         </div>
-        <nav className={`${open ? "grid" : "hidden"} grid-cols-2 gap-1 px-2 pb-3 lg:flex lg:flex-col`}>
-          {NAV.map(([href, label, icon]) => {
-            const on = href === "/" ? path === "/" : path.startsWith(href);
-            return (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-lg border-l-4 px-3 py-2 text-sm font-semibold transition ${on ? "border-f1 bg-panel2 text-white" : "border-transparent text-gray-400 hover:bg-panel hover:text-white"}`}>
-                <span className="w-5 text-center">{icon}</span>{label}
-              </Link>
-            );
-          })}
+
+        <nav className={`${open ? "flex" : "hidden"} flex-col gap-3 px-3 pb-4 lg:flex lg:pb-6`}>
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label}>
+              <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">{g.label}</div>
+              <div className="flex flex-col gap-0.5">
+                {g.items.map(([href, label, icon]) => {
+                  const on = href === "/" ? path === "/" : path.startsWith(href);
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setOpen(false)}
+                      className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-150 ${
+                        on
+                          ? "bg-gradient-to-r from-f1/25 via-f1/10 to-transparent text-white shadow-[inset_0_0_0_1px_rgba(225,6,0,0.25)]"
+                          : "text-gray-400 hover:bg-panel hover:text-white"
+                      }`}
+                    >
+                      <span
+                        className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-f1 transition-all ${
+                          on ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                      <span
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-center text-[13px] transition ${
+                          on ? "bg-f1/20 text-red-200" : "bg-panel2/60 text-gray-500 group-hover:text-gray-200"
+                        }`}
+                      >
+                        {icon}
+                      </span>
+                      {label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
+
+        <div className="hidden px-4 pb-5 lg:block">
+          <div className="rounded-xl border border-line/70 bg-panel/60 px-3 py-2.5">
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">Temporada ativa</div>
+            <div className="mt-0.5 truncate text-sm font-bold text-gray-200">{season ? `${season.name} ${season.year}` : "—"}</div>
+          </div>
+        </div>
       </aside>
+
       <div className="min-w-0 flex-1">
         {data && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-panel/60 px-4 py-2 text-xs text-gray-400 lg:px-6">
-            <span className="font-bold uppercase tracking-widest">{activeSeason(data)?.name ?? "Sem temporada"} {activeSeason(data)?.year}</span>
+          <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-ink/75 px-4 py-2.5 text-xs backdrop-blur-xl lg:px-7">
+            <span className="flex items-center gap-2 font-bold uppercase tracking-[0.16em] text-gray-300">
+              <span className="h-2 w-2 rounded-full bg-f1 shadow-[0_0_10px_rgba(225,6,0,0.9)]" />
+              {season?.name ?? "Sem temporada"} <span className="text-gray-600">·</span> {season?.year ?? "—"}
+            </span>
             {ev && (
-              <Link href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"} className="rounded-full bg-f1/15 px-3 py-1 font-semibold text-red-300 hover:bg-f1/30">
-                Próximo: {ev.circuit?.flag} {ev.circuit?.name} · {SESSION_LABEL[ev.type]} →
+              <Link
+                href={ev.type === "RACE" || ev.type === "SPRINT" ? "/corrida" : "/classificacao"}
+                className="group flex items-center gap-2 rounded-full border border-f1/30 bg-f1/10 px-3 py-1 font-semibold text-red-200 transition hover:border-f1/60 hover:bg-f1/20 hover:text-white"
+              >
+                <span className="max-w-[52vw] truncate">
+                  Próximo: {ev.circuit?.flag} {ev.circuit?.name} · {SESSION_LABEL[ev.type]}
+                </span>
+                <span className="transition group-hover:translate-x-0.5">→</span>
               </Link>
             )}
-          </div>
+          </header>
         )}
-        <main className="p-4 lg:p-6">
+        <main className="mx-auto w-full max-w-[1500px] p-4 lg:p-7 xl:p-8">
           {data ? (
             <Ctx.Provider value={{ data, refresh, act, notify }}>{children}</Ctx.Provider>
           ) : (
             <div className="grid h-[60vh] place-items-center text-gray-400">
-              {error ? <div className="text-center">{error}<br /><button className="mt-3 rounded bg-f1 px-4 py-2 font-bold text-white" onClick={refresh}>Tentar novamente</button></div> : <div className="animate-pulse text-lg font-bold uppercase tracking-widest">Aquecendo os pneus…</div>}
+              {error ? (
+                <div className="rounded-2xl border border-line bg-panel/70 px-8 py-7 text-center">
+                  <div className="mb-1 text-3xl">🔌</div>
+                  {error}
+                  <br />
+                  <button className="mt-4 rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-5 py-2 font-bold text-white shadow-lg transition hover:brightness-110" onClick={refresh}>
+                    Tentar novamente
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-4">
+                  <span className="spin-slow h-10 w-10 rounded-full border-2 border-line border-t-f1" />
+                  <span className="animate-pulse text-sm font-bold uppercase tracking-[0.25em] text-gray-500">Aquecendo os pneus…</span>
+                </div>
+              )}
             </div>
           )}
         </main>
       </div>
-      {toast && <div className={`fade-up fixed right-4 top-4 z-[100] max-w-sm rounded-lg border px-4 py-3 text-sm font-semibold shadow-xl ${toast.error ? "border-red-500 bg-red-950" : "border-emerald-500 bg-emerald-950"}`}>{toast.msg}</div>}
+
+      {toast && (
+        <div
+          className={`toast-in fixed right-4 top-4 z-[100] flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur-lg ${
+            toast.error
+              ? "border-red-500/60 bg-red-950/85 text-red-100"
+              : "border-emerald-500/50 bg-emerald-950/85 text-emerald-100"
+          }`}
+        >
+          <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs ${toast.error ? "bg-red-500/25 text-red-300" : "bg-emerald-500/25 text-emerald-300"}`}>
+            {toast.error ? "!" : "✓"}
+          </span>
+          {toast.msg}
+        </div>
+      )}
     </div>
   );
 }
