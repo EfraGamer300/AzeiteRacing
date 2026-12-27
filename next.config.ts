@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
       { source: "/equipes", destination: "/dashboard/equipes", permanent: true },
       { source: "/pilotos", destination: "/dashboard/pilotos", permanent: true },
       { source: "/circuitos", destination: "/dashboard/circuitos", permanent: true },
-      { source: "/admin", destination: "/dashboard/admin", permanent: true },
       { source: "/campeonato/pilotos", destination: "/dashboard/campeonato/pilotos", permanent: true },
       { source: "/campeonato/construtores", destination: "/dashboard/campeonato/construtores", permanent: true },
       // Aliases em inglês para o calendário.
