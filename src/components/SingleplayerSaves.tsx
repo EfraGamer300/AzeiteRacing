@@ -33,7 +33,7 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
             </p>
           </div>
           <Link
-            href="/saves/new"
+            href="/singleplayer/saves/new"
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 text-sm font-medium tracking-[0.01em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
           >
             <span aria-hidden="true" className="font-mono text-base leading-none">+</span>
@@ -73,7 +73,7 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
                   Comece uma nova carreira com sua própria equipe e temporada.
                 </p>
                 <Link
-                  href="/saves/new"
+                  href="/singleplayer/saves/new"
                   className="mt-5 inline-flex h-10 items-center justify-center border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]"
                 >
                   Criar save
