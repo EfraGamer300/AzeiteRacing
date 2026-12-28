@@ -1,46 +1,48 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  COOKIE_CONSENT_EVENT,
+  COOKIE_CONSENT_OPEN_EVENT,
+  readCookieConsent,
+  saveCookieConsent,
+  type ConsentChoice,
+} from "@/lib/cookieConsent";
 
-const STORAGE_KEY = "azeiteracing-cookie-consent";
-const COOKIE_NAME = "ar_cookie_consent";
 const SHOW_DELAY_MS = 3000;
 
-type ConsentChoice = "accepted" | "rejected";
-
-function readStoredChoice(): ConsentChoice | null {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored) as { choice?: ConsentChoice };
-      if (parsed.choice === "accepted" || parsed.choice === "rejected") return parsed.choice;
-    }
-  } catch {
-    /* localStorage indisponível; verifica o cookie abaixo */
-  }
-
-  const match = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_NAME}=(accepted|rejected)`));
-  return match ? (match[1] as ConsentChoice) : null;
-}
-
 export default function CookieConsent() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (readStoredChoice()) return;
+    if (readCookieConsent() || pathname === "/cookies") {
+      setVisible(false);
+      return;
+    }
+
     const timer = window.setTimeout(() => setVisible(true), SHOW_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
+
+    const handleOpen = () => {
+      window.clearTimeout(timer);
+      setVisible(true);
+    };
+    const handleChange = () => {
+      window.clearTimeout(timer);
+      setVisible(false);
+    };
+
+    window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, handleOpen);
+    window.addEventListener(COOKIE_CONSENT_EVENT, handleChange);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, handleOpen);
+      window.removeEventListener(COOKIE_CONSENT_EVENT, handleChange);
+    };
+  }, [pathname]);
 
   const decide = (choice: ConsentChoice) => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ choice, decidedAt: new Date().toISOString() }),
-      );
-    } catch {
-      /* segue com o cookie */
-    }
-    document.cookie = `${COOKIE_NAME}=${choice}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    saveCookieConsent(choice);
     setVisible(false);
   };
 
@@ -62,7 +64,13 @@ export default function CookieConsent() {
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
           Usamos cookies essenciais para manter seu login e suas preferências. Cookies opcionais ajudam a melhorar sua
-          experiência e só serão ativados com o seu aceite.
+          experiência e só serão ativados com o seu aceite.{" "}
+          <a
+            href="/cookies"
+            className="font-medium text-[var(--accent-text)] underline decoration-[var(--accent-border)] underline-offset-2 transition-colors hover:text-[var(--fg)]"
+          >
+            Política de Cookies
+          </a>
         </p>
       </div>
       <div className="mt-4 flex shrink-0 flex-col gap-2 sm:mt-0 sm:flex-row">

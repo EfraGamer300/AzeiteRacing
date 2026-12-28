@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import MenuHeader from "./MenuHeader";
+import SiteFooter from "./SiteFooter";
 
 const SLOTS = ["01", "02", "03"];
 
@@ -107,6 +108,8 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
           </Link>
         </div>
       </main>
+
+      <SiteFooter />
 
       {notice && (
         <div

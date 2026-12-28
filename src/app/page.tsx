@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { GameData } from "@/lib/game";
 import { activeSeason, findSession, seasonRounds, standings } from "@/lib/game";
+import SiteFooter from "@/components/SiteFooter";
 
 const IconPlay = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -533,12 +534,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="border-t border-[var(--border)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-subtle)] sm:px-6 lg:px-8">
-          <span>AzeiteRacing · Simulador de corrida</span>
-          <span>Liga única · Temporada {season?.year ?? "—"}</span>
-        </div>
-      </footer>
+      <SiteFooter meta={`Liga única · Temporada ${season?.year ?? "—"}`} />
     </div>
   );
 }

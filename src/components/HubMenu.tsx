@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import MenuHeader from "./MenuHeader";
+import SiteFooter from "./SiteFooter";
 
 const UPCOMING_MODES = [
   {
@@ -117,6 +118,8 @@ export default function HubMenu({ user }: { user: { name: string; email: string;
           </Link>
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

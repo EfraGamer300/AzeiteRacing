@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import SiteFooter from "./SiteFooter";
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const isRegister = mode === "register";
@@ -137,7 +138,35 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-[var(--fg-muted)]">
+          <p className="mt-4 text-center text-xs leading-6 text-[var(--fg-subtle)]">
+            {isRegister ? (
+              <>
+                Ao criar sua conta, você concorda com os{" "}
+                <Link href="/termos" className="font-medium text-[var(--accent-text)] hover:underline">
+                  Termos de Uso
+                </Link>{" "}
+                e a{" "}
+                <Link href="/privacidade" className="font-medium text-[var(--accent-text)] hover:underline">
+                  Política de Privacidade
+                </Link>
+                .
+              </>
+            ) : (
+              <>
+                Ao entrar, você declara estar ciente dos{" "}
+                <Link href="/termos" className="font-medium text-[var(--accent-text)] hover:underline">
+                  Termos de Uso
+                </Link>{" "}
+                e da{" "}
+                <Link href="/privacidade" className="font-medium text-[var(--accent-text)] hover:underline">
+                  Política de Privacidade
+                </Link>
+                .
+              </>
+            )}
+          </p>
+
+          <p className="mt-3 text-center text-sm text-[var(--fg-muted)]">
             {isRegister ? "Já tem uma conta?" : "Ainda não tem conta?"}{" "}
             <Link href={isRegister ? "/login" : "/register"} className="font-medium text-[var(--accent-text)] hover:underline">
               {isRegister ? "Entrar" : "Criar conta"}
@@ -145,6 +174,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
