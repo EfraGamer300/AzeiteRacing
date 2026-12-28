@@ -5,22 +5,16 @@ import SiteFooter from "./SiteFooter";
 
 const UPCOMING_MODES = [
   {
-    index: "02",
+    index: "03",
     title: "Multiplayer",
     tag: "Em breve",
     description: "Dispute corridas ao vivo com outros jogadores em tempo real, cada um no comando da sua equipe.",
   },
   {
-    index: "03",
+    index: "04",
     title: "Cooperativo",
     tag: "Em breve",
     description: "Divida a mesma equipe e o mesmo save com amigos e tomem as decisões da temporada juntos.",
-  },
-  {
-    index: "04",
-    title: "League",
-    tag: "Em breve",
-    description: "Crie uma liga, convide participantes e dispute um campeonato compartilhado com calendário e ranking próprios.",
   },
 ];
 
@@ -41,7 +35,7 @@ export default function HubMenu({ user }: { user: { name: string; email: string;
               Escolha seu modo de jogo.
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-              Bem-vindo, {user.name}. Entre na pista sozinho ou prepare-se para os modos com amigos e ligas.
+              Bem-vindo, {user.name}. Entre na pista sozinho, crie sua liga com amigos ou prepare-se para os próximos modos.
             </p>
           </div>
           <div className="shrink-0 border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--fg-subtle)]">
@@ -49,10 +43,10 @@ export default function HubMenu({ user }: { user: { name: string; email: string;
           </div>
         </section>
 
-        <section className="mt-8 grid gap-4 lg:grid-cols-2" aria-label="Modos de jogo">
+        <section className="mt-8 grid gap-4 lg:grid-cols-3" aria-label="Modos de jogo">
           <Link
             href="/singleplayer/saves"
-            className="group relative overflow-hidden border border-[var(--accent-border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)] lg:col-span-2"
+            className="group relative overflow-hidden border border-[var(--accent-border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)] lg:col-span-3"
           >
             <div className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)]" />
             <div className="relative grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
@@ -87,6 +81,38 @@ export default function HubMenu({ user }: { user: { name: string; email: string;
             </div>
           </Link>
 
+          <Link
+            href="/league"
+            className="group relative flex min-h-[230px] flex-col overflow-hidden border border-[var(--accent-border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--accent)] sm:p-6"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)]" />
+            <div className="flex items-start justify-between gap-3">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                02
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-4 tracking-[0.06em] text-[var(--accent-text)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                Disponível
+              </span>
+            </div>
+            <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-[var(--fg)]">League</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
+              Crie sua liga, convide amigos com um código e dispute um campeonato com calendário e ranking próprios.
+            </p>
+            <div className="mt-auto flex items-center justify-between gap-2 pt-6 font-mono text-[10px] uppercase tracking-[0.08em]">
+              <span className="inline-flex items-center gap-2 text-[var(--accent-text)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                Criar ou entrar
+              </span>
+              <span
+                aria-hidden="true"
+                className="grid h-8 w-8 place-items-center border border-[var(--accent-border)] bg-[var(--accent-soft)] text-sm text-[var(--accent-text)] transition-transform group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </div>
+          </Link>
+
           {UPCOMING_MODES.map((mode) => (
             <article
               key={mode.title}
@@ -112,7 +138,7 @@ export default function HubMenu({ user }: { user: { name: string; email: string;
         </section>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">
-          <span>Novos modos serão liberados nas próximas atualizações.</span>
+          <span>Multiplayer e Cooperativo serão liberados nas próximas atualizações.</span>
           <Link href="/" className="text-[var(--accent-text)] transition-colors hover:underline">
             ← Voltar ao site
           </Link>

@@ -87,3 +87,30 @@ export const userSessions = pgTable("user_sessions", {
   expiresAt: timestamp("expires_at").notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+export const games = pgTable("games", {
+  id: serial("id").primaryKey(),
+  mode: text("mode").$type<"team" | "fia" | "league" | "coop" | "multiplayer">().notNull(),
+  ownerId: integer("owner_id").notNull(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  visibility: text("visibility").$type<"private" | "public" | "official">().notNull().default("private"),
+  status: text("status").$type<"draft" | "active" | "finished" | "archived">().notNull().default("draft"),
+  settings: jsonb("settings").$type<Record<string, unknown>>().notNull().default({}),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const gameMembers = pgTable(
+  "game_members",
+  {
+    id: serial("id").primaryKey(),
+    gameId: integer("game_id").notNull(),
+    userId: integer("user_id").notNull(),
+    role: text("role").$type<"owner" | "admin" | "member">().notNull().default("member"),
+    teamId: integer("team_id"),
+    status: text("status").$type<"active" | "invited" | "removed">().notNull().default("active"),
+    joinedAt: timestamp("joined_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("game_members_game_user_idx").on(t.gameId, t.userId)],
+);
