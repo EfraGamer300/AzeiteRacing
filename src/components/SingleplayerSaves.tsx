@@ -1,6 +1,4 @@
-"use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import MenuHeader from "./MenuHeader";
 import SiteFooter from "./SiteFooter";
 
@@ -8,20 +6,6 @@ const SLOTS = ["01", "02", "03"];
 
 export default function SingleplayerSaves({ userName, isAdmin = false }: { userName: string; isAdmin?: boolean }) {
   const firstName = userName.split(" ")[0] || userName;
-  const [notice, setNotice] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
-
-  const showSoon = (message: string) => {
-    setNotice(message);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setNotice(""), 2600);
-  };
 
   return (
     <div className="landing flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)] antialiased">
@@ -48,14 +32,13 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
               Escolha um save antigo para continuar de onde parou ou crie uma nova carreira do zero.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => showSoon("Criar novo save disponível em breve.")}
+          <Link
+            href="/saves/new"
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 text-sm font-medium tracking-[0.01em] text-[var(--accent-fg)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
           >
             <span aria-hidden="true" className="font-mono text-base leading-none">+</span>
             Criar novo save
-          </button>
+          </Link>
         </div>
 
         <div
@@ -89,20 +72,19 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
                 <p className="mt-1 max-w-xs text-sm leading-relaxed text-[var(--fg-subtle)]">
                   Comece uma nova carreira com sua própria equipe e temporada.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => showSoon("Criar novo save disponível em breve.")}
+                <Link
+                  href="/saves/new"
                   className="mt-5 inline-flex h-10 items-center justify-center border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium uppercase tracking-[0.06em] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]"
                 >
                   Criar save
-                </button>
+                </Link>
               </div>
             </article>
           ))}
         </section>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">
-          <span>Prévia da tela de saves — a seleção e criação serão ativadas na próxima etapa.</span>
+          <span>Criação de novos saves liberada · continuação e exclusão chegam nas próximas etapas.</span>
           <Link href="/hub" className="text-[var(--accent-text)] transition-colors hover:underline">
             ← Voltar ao menu
           </Link>
@@ -110,16 +92,6 @@ export default function SingleplayerSaves({ userName, isAdmin = false }: { userN
       </main>
 
       <SiteFooter />
-
-      {notice && (
-        <div
-          role="status"
-          className="fixed bottom-5 right-4 z-50 flex max-w-sm items-center gap-2.5 border border-[var(--accent-border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm font-medium text-[var(--fg)] shadow-2xl sm:right-6"
-        >
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-          {notice}
-        </div>
-      )}
     </div>
   );
 }
